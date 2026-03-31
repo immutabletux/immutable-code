@@ -3,6 +3,10 @@
 %:
 	dh $@
 
+override_dh_auto_clean:
+
+override_dh_auto_build:
+
 override_dh_auto_install:
 	install -D -m 0755 linux_perf_tui.py \
 		$(CURDIR)/debian/linux-perf-tui/usr/bin/linux-perf-tui

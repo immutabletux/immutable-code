@@ -4,8 +4,7 @@ deb:
 	dpkg-buildpackage -us -uc -b
 
 clean:
-	dh clean
-	rm -rf debian/linux-perf-tui debian/*.log debian/*.substvars
+	rm -rf debian/linux-perf-tui debian/*.log debian/*.substvars debian/.debhelper
 
 run:
 	python3 linux_perf_tui.py
