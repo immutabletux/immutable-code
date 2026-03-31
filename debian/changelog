@@ -1,0 +1,9 @@
+linux-perf-tui (1.0.0-1) unstable; urgency=low
+
+  * Initial release.
+  * Interactive TUI covering all Linux performance observability layers.
+  * Tools: ltrace, strace, lsof, ext4dist, mdflush, iostat, hardirqs,
+    ss, tcplife, nstat, tcpdump, mpstat, vmstat, biosnoop, nicstat,
+    turbostat, numastat.
+
+ -- immutabletux <immutabletux@github.com>  Tue, 31 Mar 2026 00:00:00 +0000
