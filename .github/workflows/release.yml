@@ -16,11 +16,11 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y debhelper devscripts python3
+          sudo apt-get install -y debhelper devscripts python3 build-essential
 
       - name: Build .deb package
         run: |
-          dpkg-buildpackage -us -uc -b
+          dpkg-buildpackage -us -uc -b -d
           ls -lh ../linux-perf-tui_*.deb
 
       - name: Move .deb to workspace
