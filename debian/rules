@@ -6,3 +6,5 @@
 override_dh_auto_install:
 	install -D -m 0755 linux_perf_tui.py \
 		$(CURDIR)/debian/linux-perf-tui/usr/bin/linux-perf-tui
+	sed -i '1s|.*|#!/usr/bin/env python3|' \
+		$(CURDIR)/debian/linux-perf-tui/usr/bin/linux-perf-tui
