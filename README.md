@@ -49,19 +49,4 @@ Use `chattr +i` when you need true immutability. Use `chmod` for standard access
 
 ```bash
 sudo apt install python3 e2fsprogs
-```
 
-### Run
-
-```bash
-python3 linux_perf_tui.py
-```
-
-### Controls
-
-| Key | Action |
-|---|---|
-| `↑↓` | Navigate tools |
-| `Enter` | Run selected tool |
-| `i` | Toggle info panel |
-| `q` | Quit |
