@@ -59,6 +59,18 @@ TOOLS = [
      "chmod a-w {file}"),
     ("chmod",      "VFS",                    "Remove all permissions from file (no read/write/execute for anyone)",
      "chmod 000 {file}"),
+    ("blockdev",   "Block Device",           "Set block device hardware read-only: kernel enforces, survives chattr/chmod",
+     "blockdev --setro /dev/sdX"),
+    ("blockdev",   "Block Device",           "Verify block device is read-only (returns 1 if ro, 0 if rw)",
+     "blockdev --getro /dev/sdX"),
+    ("hdparm",     "Device Driver",          "Set ATA drive hardware write-protect via kernel flag (requires reboot to undo)",
+     "hdparm -r1 /dev/sdX"),
+    ("veritysetup","Block Device",           "Set up dm-verity hash tree: cryptographic read-only verification, unrevocable at runtime",
+     "veritysetup format /dev/sdX /dev/sdY"),
+    ("veritysetup","Block Device",           "Open dm-verity device: any write or tampering causes I/O error at kernel level",
+     "veritysetup open /dev/sdX name /dev/sdY <roothash>"),
+    ("tune2fs",    "File System",            "Set ext4 filesystem read-only compat flag: mounts ro even if mounted rw",
+     "tune2fs -O read-only /dev/sdX"),
 ]
 
 BANNER = " Linux Performance TUI "

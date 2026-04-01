@@ -32,14 +32,50 @@ chmod a-w <file>
 chmod 000 <file>
 ```
 
-### Difference
+### blockdev / hdparm (block device-level, stronger than chattr)
 
-| Method | Level | Root bypass? |
-|---|---|---|
-| `chattr +i` | Filesystem attribute | No — must `chattr -i` first |
-| `chmod 444` | Permission bits | Yes — root ignores permission bits |
+```bash
+# Set entire block device read-only at kernel level
+blockdev --setro /dev/sdX
 
-Use `chattr +i` when you need true immutability. Use `chmod` for standard access control.
+# Verify read-only state (returns 1=ro, 0=rw)
+blockdev --getro /dev/sdX
+
+# ATA hardware write-protect flag (requires reboot to undo)
+hdparm -r1 /dev/sdX
+```
+
+### dm-verity / veritysetup (cryptographic, truly unrevocable at runtime)
+
+```bash
+# Build cryptographic hash tree over a block device
+veritysetup format /dev/sdX /dev/sdY
+
+# Open as verified device — any write or tamper causes I/O error
+veritysetup open /dev/sdX name /dev/sdY <roothash>
+```
+
+> Once a dm-verity device is opened, the kernel rejects any block that does not match the hash tree. No running process — including root — can modify it without crashing I/O.
+
+### tune2fs (filesystem flag, survives remount)
+
+```bash
+# Set ext4 read-only compat flag
+tune2fs -O read-only /dev/sdX
+```
+
+## Immutability Hierarchy
+
+| Method | Level | Root can undo? | Notes |
+|---|---|---|---|
+| `chmod 444` | Permission bits | Yes | Root bypasses permission checks |
+| `chattr +i` | Filesystem attribute | Yes (needs `chattr -i`) | Requires CAP_LINUX_IMMUTABLE |
+| `blockdev --setro` | Kernel block layer | Only after unmount | Enforced by kernel I/O path |
+| `hdparm -r1` | ATA hardware flag | Requires reboot | Hardware-assisted |
+| `tune2fs -O read-only` | Filesystem superblock | Only offline | Survives remount attempts |
+| `dm-verity` | Cryptographic hash tree | No (at runtime) | Used in Android Verified Boot, ChromeOS |
+
+True unrevocable immutability at runtime = **dm-verity**. For physical unrevocability = WORM drives or hardware write-protect switches.
 
 ## TUI Launcher
 
