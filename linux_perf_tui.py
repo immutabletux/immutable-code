@@ -47,6 +47,18 @@ TOOLS = [
      "turbostat"),
     ("numastat",   "DRAM",                  "Shows NUMA memory allocation statistics per node",
      "numastat"),
+    ("chattr",     "VFS",                    "Make file immutable: prevents modification, deletion, or renaming even by root",
+     "chattr +i {file}"),
+    ("chattr",     "VFS",                    "Remove immutable flag from file to allow modifications again",
+     "chattr -i {file}"),
+    ("lsattr",     "VFS",                    "List file attributes, shows immutable (+i) and other flags",
+     "lsattr {file}"),
+    ("chmod",      "VFS",                    "Make file read-only for owner, group, and others (immutable permissions)",
+     "chmod 444 {file}"),
+    ("chmod",      "VFS",                    "Remove all write permissions from file for all users",
+     "chmod a-w {file}"),
+    ("chmod",      "VFS",                    "Remove all permissions from file (no read/write/execute for anyone)",
+     "chmod 000 {file}"),
 ]
 
 BANNER = " Linux Performance TUI "
